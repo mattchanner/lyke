@@ -473,6 +473,12 @@ namespace Lyke.Infrastructure.Data.Migrations
                     b.Property<string>("MediaUrls")
                         .HasColumnType("jsonb");
 
+                    b.Property<DateTime?>("ModeratedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("ModeratedByUserId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("ModerationNotes")
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)");
@@ -493,6 +499,11 @@ namespace Lyke.Infrastructure.Data.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ModeratedByUserId");
+
+                    b.HasIndex("Status")
+                        .HasDatabaseName("IX_Posts_Status");
 
                     b.HasIndex("Status", "PublishedAt")
                         .HasDatabaseName("IX_Posts_Status_PublishedAt");
@@ -817,6 +828,16 @@ namespace Lyke.Infrastructure.Data.Migrations
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("text");
 
+                    b.Property<DateTime?>("SuspendedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("SuspendedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("SuspensionReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
                     b.Property<bool>("TwoFactorEnabled")
                         .HasColumnType("boolean");
 
@@ -833,6 +854,9 @@ namespace Lyke.Infrastructure.Data.Migrations
                         .HasColumnType("character varying(20)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("IsActive")
+                        .HasDatabaseName("IX_Users_IsActive");
 
                     b.HasIndex("NormalizedEmail")
                         .HasDatabaseName("EmailIndex");
@@ -1083,7 +1107,14 @@ namespace Lyke.Infrastructure.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Lyke.Core.Entities.User", "ModeratedByUser")
+                        .WithMany()
+                        .HasForeignKey("ModeratedByUserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("Creator");
+
+                    b.Navigation("ModeratedByUser");
                 });
 
             modelBuilder.Entity("Lyke.Core.Entities.PostFitTag", b =>
