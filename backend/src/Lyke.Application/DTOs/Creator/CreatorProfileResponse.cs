@@ -1,3 +1,5 @@
+using Lyke.Core.Enums;
+
 namespace Lyke.Application.DTOs.Creator;
 
 public record CreatorProfileResponse(
@@ -5,6 +7,7 @@ public record CreatorProfileResponse(
     string DisplayName,
     string? Bio,
     bool IsVerified,
+    VerificationStatus VerificationStatus,
     Dictionary<string, string>? SocialLinks,
     int TotalPosts,
     int PublishedPosts,
