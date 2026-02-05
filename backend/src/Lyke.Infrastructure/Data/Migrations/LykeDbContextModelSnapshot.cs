@@ -696,6 +696,10 @@ namespace Lyke.Infrastructure.Data.Migrations
                     b.Property<string>("AffiliateConfig")
                         .HasColumnType("jsonb");
 
+                    b.Property<string>("ContactEmail")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -714,11 +718,18 @@ namespace Lyke.Infrastructure.Data.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("WebsiteUrl")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Retailers_UserId");
 
                     b.ToTable("Retailers");
                 });
@@ -1177,6 +1188,17 @@ namespace Lyke.Infrastructure.Data.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Lyke.Core.Entities.Retailer", b =>
+                {
+                    b.HasOne("Lyke.Core.Entities.User", "User")
+                        .WithOne("Retailer")
+                        .HasForeignKey("Lyke.Core.Entities.Retailer", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Lyke.Core.Entities.SponsoredPlacement", b =>
                 {
                     b.HasOne("Lyke.Core.Entities.Product", "Product")
@@ -1305,6 +1327,8 @@ namespace Lyke.Infrastructure.Data.Migrations
                     b.Navigation("Creator");
 
                     b.Navigation("Engagements");
+
+                    b.Navigation("Retailer");
                 });
 #pragma warning restore 612, 618
         }
