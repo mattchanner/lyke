@@ -22,6 +22,51 @@ namespace Lyke.Infrastructure.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Lyke.Core.Entities.AnalyticsEvent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("EntityId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("EntityType")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("EventType")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("Properties")
+                        .HasColumnType("jsonb");
+
+                    b.Property<string>("SessionId")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedAt")
+                        .HasDatabaseName("IX_AnalyticsEvents_CreatedAt");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("IX_AnalyticsEvents_UserId");
+
+                    b.HasIndex("EventType", "CreatedAt")
+                        .HasDatabaseName("IX_AnalyticsEvents_EventType_CreatedAt");
+
+                    b.ToTable("AnalyticsEvents");
+                });
+
             modelBuilder.Entity("Lyke.Core.Entities.AuditLog", b =>
                 {
                     b.Property<Guid>("Id")
@@ -420,6 +465,73 @@ namespace Lyke.Infrastructure.Data.Migrations
                         .HasDatabaseName("IX_CreatorEarnings_CreatorId_Status");
 
                     b.ToTable("CreatorEarnings");
+                });
+
+            modelBuilder.Entity("Lyke.Core.Entities.DailyMetricSnapshot", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<long>("Clicks")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("ComputedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("Conversions")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<decimal>("Earnings")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<int>("FiltersApplied")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("Likes")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("NewUsers")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PostsPublished")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("Revenue")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<long>("Saves")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Scope")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<Guid?>("ScopeEntityId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("SearchesExecuted")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("Shares")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("Views")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Date", "Scope")
+                        .IsUnique()
+                        .HasDatabaseName("IX_DailyMetricSnapshots_Date_Scope");
+
+                    b.ToTable("DailyMetricSnapshots");
                 });
 
             modelBuilder.Entity("Lyke.Core.Entities.Engagement", b =>
