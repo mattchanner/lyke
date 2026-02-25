@@ -130,6 +130,10 @@ namespace Lyke.Infrastructure.Data.Migrations
                     b.Property<int>("BodyTypeId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Build")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -142,6 +146,10 @@ namespace Lyke.Infrastructure.Data.Migrations
 
                     b.Property<int>("HeightCm")
                         .HasColumnType("integer");
+
+                    b.Property<string>("Stature")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
