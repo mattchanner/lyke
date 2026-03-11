@@ -1148,6 +1148,72 @@ namespace Lyke.Infrastructure.Data.Migrations
                     b.ToTable("SponsoredPlacements");
                 });
 
+            modelBuilder.Entity("Lyke.Core.Entities.StyleProfile", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("BoneDominance")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime?>("ComputedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Confidence")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("CountsJson")
+                        .HasColumnType("jsonb");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("FaceDominance")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("FleshDominance")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<bool>("IsMixed")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsUserOverride")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("OverrideFamily")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime?>("OverrideSetAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("PrimaryFamily")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("RunnerUpFamily")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("style_profiles", (string)null);
+                });
+
             modelBuilder.Entity("Lyke.Core.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1662,6 +1728,17 @@ namespace Lyke.Infrastructure.Data.Migrations
                     b.Navigation("Retailer");
                 });
 
+            modelBuilder.Entity("Lyke.Core.Entities.StyleProfile", b =>
+                {
+                    b.HasOne("Lyke.Core.Entities.User", "User")
+                        .WithOne("StyleProfile")
+                        .HasForeignKey("Lyke.Core.Entities.StyleProfile", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Lyke.Core.Entities.UserFollow", b =>
                 {
                     b.HasOne("Lyke.Core.Entities.User", "Followed")
@@ -1807,6 +1884,8 @@ namespace Lyke.Infrastructure.Data.Migrations
                     b.Navigation("Following");
 
                     b.Navigation("Retailer");
+
+                    b.Navigation("StyleProfile");
                 });
 #pragma warning restore 612, 618
         }
