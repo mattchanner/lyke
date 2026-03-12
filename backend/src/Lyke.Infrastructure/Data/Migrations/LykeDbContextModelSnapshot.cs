@@ -1211,7 +1211,7 @@ namespace Lyke.Infrastructure.Data.Migrations
                     b.HasIndex("UserId")
                         .IsUnique();
 
-                    b.ToTable("style_profiles", (string)null);
+                    b.ToTable("StyleProfiles", (string)null);
                 });
 
             modelBuilder.Entity("Lyke.Core.Entities.User", b =>
